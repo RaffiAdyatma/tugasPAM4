@@ -5,7 +5,9 @@ import android.widget.Button
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.Size
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +21,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,29 +41,35 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Screen() {
 
+    Box(modifier = Modifier.fillMaxSize(),
+        contentAlignment =  Alignment.Center) {
+        Column (horizontalAlignment = Alignment.CenterHorizontally){
+            Row {
+                Text("Raffi Adyatma")
+                Spacer(modifier = Modifier.padding(10.dp))
+                Text("235150400111005")
+            }
+            OutlinedTextField(
+                value = "nama",
+                onValueChange = {},
 
-    Column {
-        Row {
-            Text("Raffi Adyatma",
-                    modifier = Modifier.padding(horizontal=10.dp))
-            Text("235150400111005",
-                    modifier = Modifier.padding(horizontal=10.dp))
+                )
+            OutlinedTextField(
+                value = "nim",
+                onValueChange = {},
+
+                )
+            OutlinedTextField(
+                value = "email",
+                onValueChange = {},
+
+                )
+            Button(
+                onClick = {},
+
+                ) { Text("daftar") }
+
         }
-        OutlinedTextField(
-            value = "nama",
-            onValueChange = {}
-        )
-        TextField(
-            value = "nim",
-            onValueChange = {}
-        )
-        TextField(
-            value = "email",
-            onValueChange = {}
-        )
-        Button(
-            onClick = {}
-        ) {Text("daftar") }
     }
 }
 
