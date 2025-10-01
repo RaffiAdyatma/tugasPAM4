@@ -32,6 +32,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.appel.screen.Daftar
+import com.example.appel.screen.Detail
+import com.example.appel.screen.Login
 import com.example.appel.ui.theme.AppelTheme
 
 class MainActivity : ComponentActivity() {
@@ -39,95 +45,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Daftar()
-        }
-    }
-}
-
-@Composable
-fun Daftar() {
-
-    Box(modifier = Modifier.fillMaxSize(),
-        contentAlignment =  Alignment.Center) {
-        Column (horizontalAlignment = Alignment.CenterHorizontally){
-            Row {
-                Text("Raffi Adyatma")
-                Spacer(modifier = Modifier.padding(10.dp))
-                Text("235150400111005")
-            }
-            OutlinedTextField(
-                value = "nama",
-                onValueChange = {},
-
-                )
-            OutlinedTextField(
-                value = "nim",
-                onValueChange = {},
-
-                )
-            OutlinedTextField(
-                value = "email",
-                onValueChange = {},
-
-                )
-            Button(
-                onClick = {},
-
-                ) { Text("daftar") }
-
-        }
-    }
-}
-
-@Composable
-fun Login() {
-
-
-        Column (horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(10.dp)
-                                .fillMaxSize()){
-            Column (verticalArrangement = Arrangement.SpaceAround,
-                modifier = Modifier.padding(vertical = 20.dp)){
-                Text("Raffi Adyatma", fontSize = 30.sp)
-                Text("235150400111005", fontSize = 30.sp)
-            }
-            Column (horizontalAlignment = Alignment.End){
-                OutlinedTextField(
-                    value = "username",
-                    onValueChange = {},
-                    modifier = Modifier.padding(vertical = 10.dp)
-                                        .fillMaxWidth(),
-                    textStyle = TextStyle(fontSize = 20.sp)
-                    )
-                OutlinedTextField(
-                    value = "password",
-                    onValueChange = {},
-                    modifier = Modifier.padding(vertical = 10.dp)
-                                        .fillMaxWidth(),
-                    textStyle = TextStyle(fontSize = 20.sp)
-                    )
-                Row (modifier = Modifier.padding(vertical = 10.dp)
-                                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceAround,
-                    ){
-                    Button(
-                        onClick = {}
-                        ) { Text("daftar", fontSize = 20.sp) }
-                    Button(
-                        onClick = {},
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Blue
-                        )
-                        ) { Text("login", fontSize = 20.sp) }
+            val navController = rememberNavController()
+            NavHost(navController = navController, startDestination = navigation.LOGIN){
+                composable(navigation.LOGIN){
+                    Login(toDaftar = {navController.navigate(navigation.DAFTAR)},
+                        toDetail = {navController.navigate(navigation.DETAIL)})
+                }
+                composable(navigation.DAFTAR){
+                    Daftar(toLogin = {navController.navigate(navigation.LOGIN)})
+                }
+                composable(navigation.DETAIL){
+                    Detail(toDaftar = {navController.navigate(navigation.DAFTAR)})
                 }
             }
-            Spacer(modifier = Modifier.padding(50.dp))
+        }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun Preview() {
-    Login()
 }
